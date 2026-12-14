@@ -1,0 +1,55 @@
+# This workflow will build a .NET project
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
+
+name: .NET
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    # E.ABP.Framework.Caching.FreeRedis.Test 的 RedisTest.TestSimpleSetGet 会真连
+    # 127.0.0.1:6379。本 workflow 跑全量 E.ABP.slnx，所以同样需要它 —— 缺了就是
+    # 一条必然失败的 [FAIL]。
+    #
+    # 不需要 RabbitMQ 服务容器：EventBus/Hangfire 相关测试连不上 5672 时会吞掉
+    # 异常并照常通过（实测一次全量运行里 32 次 "Test Run Successful"、仅 1 条
+    # [FAIL]，那条就是 FreeRedis）。日志里的 ConnectFailureException 是噪音。
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        # 必须与 global.json 一致：SDK 锁 10.0.100（rollForward: latestMinor），
+        # 目标框架 net10.0。装 9.0.x 会被 global.json 直接拒绝。
+        dotnet-version: 10.0.x
+    - name: Restore dependencies
+      # 仓库只有 E.ABP.slnx（新式解决方案格式），没有 .sln，必须显式指定。
+      run: dotnet restore E.ABP.slnx
+    - name: Build
+      run: dotnet build E.ABP.slnx --no-restore
+    - name: Test
+      run: dotnet test E.ABP.slnx --no-build --verbosity normal
+
+    # 注意：这里不做 NuGet 打包与发布。
+    # 发布统一由 nuget-packages.yml 负责 —— 它只在打 nuget-v* tag 或手动触发时运行，
+    # 且推送到 GitHub Packages（owner 作用域），而不是公开的 nuget.org。
+    # 此前本 workflow 在每次 push/PR 时执行 build/nuget.push.sh（目标 nuget.org），
+    # 是误发布的通道，已移除。不要在这里加回发布步骤。

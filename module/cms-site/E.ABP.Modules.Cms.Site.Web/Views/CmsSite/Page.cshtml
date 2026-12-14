@@ -1,0 +1,352 @@
+@model CmsSitePageViewModel
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@Model.Title - E.ABP CMS Site</title>
+  <meta name="description" content="@(string.IsNullOrWhiteSpace(Model.Excerpt) ? Model.Title : Model.Excerpt)" />
+  <link rel="canonical" href="@Model.CanonicalUrl" />
+  @if (!string.IsNullOrWhiteSpace(Model.CoverImageUrl))
+  {
+    <meta property="og:image" content="@Model.CoverImageUrl" />
+  }
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --ink: #1f1d1a;
+      --muted: #6d655d;
+      --line: rgba(31, 29, 26, 0.12);
+      --panel: rgba(255, 252, 247, 0.84);
+      --accent: #b24a2f;
+      --accent-soft: #f2d8c8;
+      --success-bg: #e7f5ea;
+      --success-ink: #245c35;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(178, 74, 47, 0.12), transparent 30%),
+        radial-gradient(circle at right 20%, rgba(71, 121, 96, 0.16), transparent 24%),
+        linear-gradient(180deg, #fcfaf6 0%, var(--bg) 100%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .site-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .site-brand {
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .site-meta {
+      text-align: right;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .site-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 22px;
+      align-items: start;
+    }
+    .site-surface,
+    .site-aside {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 60px rgba(50, 38, 28, 0.08);
+    }
+    .site-flash {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--success-bg);
+      color: var(--success-ink);
+      font-size: 14px;
+    }
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .site-footer__badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .cms-article__eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .cms-article__header h1 {
+      margin: 0;
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .cms-article__excerpt {
+      max-width: 720px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+    .cms-article__body {
+      margin-top: 28px;
+      font-size: 18px;
+      line-height: 1.9;
+    }
+    .cms-article__body img {
+      max-width: 100%;
+      border-radius: 18px;
+    }
+    .cms-article__body a {
+      color: var(--accent);
+    }
+    .cms-article__body blockquote {
+      margin: 28px 0;
+      padding-left: 18px;
+      border-left: 3px solid var(--accent);
+      color: var(--muted);
+    }
+    .interaction-title {
+      margin: 0 0 14px;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .rating-card {
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .rating-card__score {
+      font-size: 42px;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .rating-card__meta {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .comment-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(31, 29, 26, 0.08);
+    }
+    .comment-item__author {
+      font-weight: 600;
+    }
+    .comment-item__time {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .comment-item__content {
+      margin-top: 8px;
+      line-height: 1.7;
+    }
+    .empty-state {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .site-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .site-form input,
+    .site-form textarea,
+    .site-form select,
+    .site-form button {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(31, 29, 26, 0.16);
+      padding: 12px 14px;
+      font: inherit;
+      background: rgba(255,255,255,0.72);
+    }
+    .site-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .site-form button {
+      background: var(--accent);
+      color: #fff8f1;
+      border: 0;
+      cursor: pointer;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .section-divider {
+      margin: 24px 0 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+    @@media (max-width: 960px) {
+      .site-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @@media (max-width: 720px) {
+      .site-shell {
+        padding: 24px 14px 48px;
+      }
+      .site-header {
+        flex-direction: column;
+      }
+      .site-meta {
+        text-align: left;
+      }
+      .site-surface,
+      .site-aside {
+        padding: 18px;
+        border-radius: 18px;
+      }
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+      .cms-article__body {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="site-shell">
+    <header class="site-header">
+      <div>
+        <div class="site-brand">E.ABP CMS Site</div>
+      </div>
+      <div class="site-meta">
+        <div>Route: @Model.RoutePath</div>
+        <div>Type: @Model.EntityType</div>
+      </div>
+    </header>
+
+    @if (!string.IsNullOrWhiteSpace(Model.FlashMessage))
+    {
+      <div class="site-flash">@Model.FlashMessage</div>
+    }
+
+    <div class="site-layout">
+      <section class="site-surface">
+        @Html.Raw(Model.HtmlContent)
+      </section>
+
+      <aside class="site-aside">
+        <section class="rating-card">
+          <h2 class="interaction-title">评分</h2>
+          <div class="rating-card__score">@Model.Interaction.Rating.AverageScore.ToString("0.0")</div>
+          <div class="rating-card__meta">基于 @Model.Interaction.Rating.TotalCount 条评分</div>
+          <form method="post" action="/site-interactions/rating" class="site-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="EntityType" value="@Model.EntityType" />
+            <input type="hidden" name="Slug" value="@Model.Slug" />
+            <input type="hidden" name="ReturnUrl" value="@Context.Request.Path" />
+            <div class="field-grid">
+              <input name="DisplayName" placeholder="你的显示名" required />
+              <input name="Email" type="email" placeholder="you@example.com" required />
+            </div>
+            <select name="Score" required>
+              <option value="">选择评分</option>
+              <option value="5">5 - 非常满意</option>
+              <option value="4">4 - 满意</option>
+              <option value="3">3 - 一般</option>
+              <option value="2">2 - 待改进</option>
+              <option value="1">1 - 不满意</option>
+            </select>
+            <button type="submit">提交评分</button>
+          </form>
+        </section>
+
+        <section>
+          <h2 class="interaction-title">评论</h2>
+          @if (Model.Interaction.Comments.Count == 0)
+          {
+            <div class="empty-state">还没有评论，欢迎成为第一个参与讨论的人。</div>
+          }
+          else
+          {
+            <div class="comment-list">
+              @foreach (var comment in Model.Interaction.Comments)
+              {
+                <article class="comment-item">
+                  <div class="comment-item__author">@comment.DisplayName</div>
+                  <div class="comment-item__time">@comment.CreationTime.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</div>
+                  <div class="comment-item__content">@comment.Content</div>
+                </article>
+              }
+            </div>
+          }
+
+          <div class="section-divider"></div>
+          <form method="post" action="/site-interactions/comment" class="site-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="EntityType" value="@Model.EntityType" />
+            <input type="hidden" name="Slug" value="@Model.Slug" />
+            <input type="hidden" name="ReturnUrl" value="@Context.Request.Path" />
+            <div class="field-grid">
+              <input name="DisplayName" placeholder="你的显示名" required />
+              <input name="Email" type="email" placeholder="you@example.com" required />
+            </div>
+            <textarea name="Content" placeholder="写下你的评论..." required></textarea>
+            <div class="empty-state">评论提交后需经审核通过才会公开显示。</div>
+            <button type="submit">发表评论</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <span>@Model.PublishedTimeText</span>
+      <span class="site-footer__badge">Template: @(string.IsNullOrWhiteSpace(Model.TemplateKey) ? "raw-content" : Model.TemplateKey)</span>
+      <span>Cache: @(Model.UsedCache ? "hit" : "miss")</span>
+    </footer>
+
+  <script>
+    document.querySelectorAll("input[name=\"ReturnUrl\"]").forEach((input) => {
+      input.value = window.location.pathname + window.location.search;
+    });
+  </script>
+  </main>
+</body>
+</html>

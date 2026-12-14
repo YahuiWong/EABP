@@ -1,0 +1,7 @@
+<Project>
+    <PropertyGroup>
+        <AbpVersion>9.3.7</AbpVersion>
+        <SqlSugarVersion>5.1.4.214</SqlSugarVersion>
+        <PackageVersionPrefix>1.0.0</PackageVersionPrefix>
+    </PropertyGroup>
+</Project>

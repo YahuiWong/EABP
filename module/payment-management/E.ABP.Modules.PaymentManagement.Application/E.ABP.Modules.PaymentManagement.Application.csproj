@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Ddd.Application\E.ABP.Framework.Ddd.Application.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.PaymentManagement.Application.Contracts\E.ABP.Modules.PaymentManagement.Application.Contracts.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.PaymentManagement.Domain\E.ABP.Modules.PaymentManagement.Domain.csproj" />
+    </ItemGroup>
+</Project>

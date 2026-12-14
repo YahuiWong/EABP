@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <PackageReference Include="Volo.Abp.Ddd.Application" Version="$(AbpVersion)" />
+        <PackageReference Include="Volo.Abp.AspNetCore.Mvc" Version="$(AbpVersion)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\E.ABP.Modules.ChatManagement.DomainShared\E.ABP.Modules.ChatManagement.DomainShared.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.ChatManagement.Domain\E.ABP.Modules.ChatManagement.Domain.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.WebSocket\E.ABP.Framework.WebSocket.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.EventBus\E.ABP.Framework.EventBus.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Volo.Abp.EventBus.RabbitMQ" Version="$(AbpVersion)" />
+        <PackageReference Include="FreeRedis" Version="1.5.5" />
+    </ItemGroup>
+</Project>

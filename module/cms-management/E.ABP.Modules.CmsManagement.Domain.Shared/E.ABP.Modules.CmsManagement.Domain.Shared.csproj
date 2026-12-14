@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\..\common.props" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Core\E.ABP.Framework.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+
+node tools/testing/validate-commit-msg.mjs "$1"

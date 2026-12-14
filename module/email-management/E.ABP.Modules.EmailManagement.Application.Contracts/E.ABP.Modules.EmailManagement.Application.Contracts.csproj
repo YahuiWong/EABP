@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Ddd.Application.Contracts\E.ABP.Framework.Ddd.Application.Contracts.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.EmailManagement.Domain.Shared\E.ABP.Modules.EmailManagement.Domain.Shared.csproj" />
+    </ItemGroup>
+</Project>

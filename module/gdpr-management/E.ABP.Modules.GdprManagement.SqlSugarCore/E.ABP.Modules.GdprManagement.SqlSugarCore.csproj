@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+    <ItemGroup>
+        <PackageReference Include="Volo.Abp.Ddd.Domain" Version="$(AbpVersion)" />
+        <PackageReference Include="Volo.Abp.AspNetCore.Mvc" Version="$(AbpVersion)" />
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\E.ABP.Modules.GdprManagement.Domain\E.ABP.Modules.GdprManagement.Domain.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.SqlSugarCore\E.ABP.Framework.SqlSugarCore.csproj" />
+    </ItemGroup>
+</Project>

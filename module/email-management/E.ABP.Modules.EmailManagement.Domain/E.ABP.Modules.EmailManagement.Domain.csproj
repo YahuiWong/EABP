@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <PackageReference Include="Volo.Abp.Ddd.Domain" Version="$(AbpVersion)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\E.ABP.Modules.EmailManagement.Domain.Shared\E.ABP.Modules.EmailManagement.Domain.Shared.csproj" />
+    </ItemGroup>
+</Project>

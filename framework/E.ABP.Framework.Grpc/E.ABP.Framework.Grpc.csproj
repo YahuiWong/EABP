@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\common.props" />
+
+    <ItemGroup>
+        <PackageReference Include="Grpc.AspNetCore" Version="2.71.0" />
+        <PackageReference Include="Grpc.AspNetCore.Web" Version="2.71.0" />
+        <PackageReference Include="Grpc.Net.ClientFactory" Version="2.71.0" />
+        <PackageReference Include="Grpc.Net.Client.Web" Version="2.71.0" />
+        <PackageReference Include="Grpc.Core.Api" Version="2.71.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\E.ABP.Framework.Core\E.ABP.Framework.Core.csproj" />
+    </ItemGroup>
+</Project>

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <Import Project="..\..\..\common.props" />
+
+  <ItemGroup>
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
+    <PackageReference Include="Volo.Abp.AspNetCore.Mvc" Version="$(AbpVersion)" />
+    <PackageReference Include="Volo.Abp.AspNetCore.Serilog" Version="$(AbpVersion)" />
+    <PackageReference Include="Volo.Abp.Autofac" Version="$(AbpVersion)" />
+    <PackageReference Include="Volo.Abp.EventBus.RabbitMQ" Version="$(AbpVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\framework\E.ABP.Framework.DbMigrator\E.ABP.Framework.DbMigrator.csproj" />
+    <ProjectReference Include="..\..\tenant-management\E.ABP.Modules.TenantManagement.SqlSugarCore\E.ABP.Modules.TenantManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\identity-management\E.ABP.Modules.IdentityManagement.SqlSugarCore\E.ABP.Modules.IdentityManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\admin-management\E.ABP.Modules.AdminManagement.SqlSugarCore\E.ABP.Modules.AdminManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\setting-management\E.ABP.Modules.SettingManagement.SqlSugarCore\E.ABP.Modules.SettingManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\notification-management\E.ABP.Modules.NotificationManagement.SqlSugarCore\E.ABP.Modules.NotificationManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\feature-management\E.ABP.Modules.FeatureManagement.SqlSugarCore\E.ABP.Modules.FeatureManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\language-management\E.ABP.Modules.LanguageManagement.SqlSugarCore\E.ABP.Modules.LanguageManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\openiddict-management\E.ABP.Modules.OpenIddictManagement.SqlSugarCore\E.ABP.Modules.OpenIddictManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\payment-management\E.ABP.Modules.PaymentManagement.SqlSugarCore\E.ABP.Modules.PaymentManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\report-management\E.ABP.Modules.ReportManagement.SqlSugarCore\E.ABP.Modules.ReportManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\saga-management\E.ABP.Modules.SagaManagement.SqlSugarCore\E.ABP.Modules.SagaManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\saas-management\E.ABP.Modules.SaasManagement.SqlSugarCore\E.ABP.Modules.SaasManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\text-template-management\E.ABP.Modules.TextTemplateManagement.SqlSugarCore\E.ABP.Modules.TextTemplateManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\workflow-management\E.ABP.Modules.WorkflowManagement.SqlSugarCore\E.ABP.Modules.WorkflowManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\bpm-management\E.ABP.Modules.BpmManagement.SqlSugarCore\E.ABP.Modules.BpmManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\audit-logging\E.ABP.Modules.AuditLogging.SqlSugarCore\E.ABP.Modules.AuditLogging.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\file-management\E.ABP.Modules.FileManagement.SqlSugarCore\E.ABP.Modules.FileManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\email-management\E.ABP.Modules.EmailManagement.SqlSugarCore\E.ABP.Modules.EmailManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\chat-management\E.ABP.Modules.ChatManagement.SqlSugarCore\E.ABP.Modules.ChatManagement.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\..\gdpr-management\E.ABP.Modules.GdprManagement.SqlSugarCore\E.ABP.Modules.GdprManagement.SqlSugarCore.csproj" />
+  </ItemGroup>
+</Project>

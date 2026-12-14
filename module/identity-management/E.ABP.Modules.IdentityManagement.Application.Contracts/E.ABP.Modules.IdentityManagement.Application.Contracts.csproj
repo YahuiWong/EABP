@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+      <RootNamespace>E.ABP.Framework.Application.Contracts</RootNamespace>
+    </PropertyGroup>
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\admin-management\E.ABP.Modules.AdminManagement.Application.Contracts\E.ABP.Modules.AdminManagement.Application.Contracts.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Ddd.Application.Contracts\E.ABP.Framework.Ddd.Application.Contracts.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.WebSocket\E.ABP.Framework.WebSocket.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.IdentityManagement.Domain.Shared\E.ABP.Modules.IdentityManagement.Domain.Shared.csproj" />
+    </ItemGroup>
+
+</Project>

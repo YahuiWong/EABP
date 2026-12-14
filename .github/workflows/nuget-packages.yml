@@ -1,0 +1,88 @@
+name: Publish NuGet Packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      versionPrefix:
+        description: 'Optional package version prefix (x.y.z). Defaults to version.props or tag prefix.'
+        required: false
+        type: string
+  push:
+    tags:
+      - 'nuget-v*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Resolve Package Version
+        id: version
+        shell: bash
+        run: |
+          prefix=""
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && -n "${{ inputs.versionPrefix }}" ]]; then
+            prefix="${{ inputs.versionPrefix }}"
+          elif [[ "${GITHUB_REF_NAME:-}" == nuget-v* ]]; then
+            prefix="${GITHUB_REF_NAME#nuget-v}"
+          fi
+
+          args=()
+          if [[ -n "$prefix" ]]; then
+            args+=(--prefix "$prefix")
+          fi
+
+          package_version="$(./build/resolve.package-version.sh "${args[@]}")"
+          package_prefix="$(./build/resolve.package-version.sh "${args[@]}" --prefix-only)"
+          commit_count="$(./build/resolve.package-version.sh "${args[@]}" --count-only)"
+
+          echo "package_version=$package_version" >> "$GITHUB_OUTPUT"
+          echo "package_prefix=$package_prefix" >> "$GITHUB_OUTPUT"
+          echo "commit_count=$commit_count" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### NuGet Package Version"
+            echo "- Prefix: $package_prefix"
+            echo "- Commit count: $commit_count"
+            echo "- Package version: $package_version"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Restore
+        run: dotnet restore E.ABP.slnx
+
+      - name: Build
+        run: dotnet build E.ABP.slnx --no-restore -c Release
+
+      - name: Test
+        run: dotnet test E.ABP.slnx --no-build -c Release
+
+      - name: Pack
+        run: ./build/nuget.pack.sh --clean --configuration Release --prefix "${{ steps.version.outputs.package_prefix }}" --version "${{ steps.version.outputs.package_version }}"
+
+      - name: Push To GitHub Packages
+        env:
+          GITHUB_PACKAGES_SOURCE: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
+          GITHUB_PACKAGES_USER: ${{ github.actor }}
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./build/nuget.push.github.sh

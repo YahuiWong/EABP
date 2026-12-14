@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option csharp_namespace = "E.ABP.Modules.CmsManagement.Grpc.Contracts";
+
+package eabp.cms.v1;
+
+service CmsRealtimeQuery {
+  rpc GetSummary (CmsSummaryRequest) returns (CmsSummaryReply);
+}
+
+message CmsSummaryRequest {
+  string tenant_id = 1;
+}
+
+message CmsSummaryReply {
+  string tenant_id = 1;
+  int64 page_count = 2;
+  int64 blog_count = 3;
+  int64 post_count = 4;
+  int64 menu_count = 5;
+  int64 comment_count = 6;
+  int64 tag_count = 7;
+  int64 media_count = 8;
+}

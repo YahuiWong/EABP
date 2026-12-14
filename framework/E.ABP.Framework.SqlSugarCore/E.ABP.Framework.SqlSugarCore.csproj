@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\common.props" />
+
+
+    <ItemGroup>
+        <PackageReference Include="MySqlBackup.NET.MySqlConnector" Version="2.6.5" />
+        <PackageReference Include="SqlSugarCore" Version="$(SqlSugarVersion)" />
+
+    </ItemGroup>
+
+
+    <ItemGroup>
+      <ProjectReference Include="..\E.ABP.Framework.SqlSugarCore.Abstractions\E.ABP.Framework.SqlSugarCore.Abstractions.csproj" />
+    </ItemGroup>
+</Project>

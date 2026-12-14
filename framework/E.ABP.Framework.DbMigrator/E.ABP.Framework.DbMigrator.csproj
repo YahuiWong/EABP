@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\common.props" />
+
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.Data" Version="$(AbpVersion)" />
+    <PackageReference Include="Volo.Abp.EventBus" Version="$(AbpVersion)" />
+    <PackageReference Include="Volo.Abp.EventBus.Abstractions" Version="$(AbpVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\E.ABP.Framework.Core\E.ABP.Framework.Core.csproj" />
+    <ProjectReference Include="..\E.ABP.Framework.EventBus\E.ABP.Framework.EventBus.csproj" />
+    <ProjectReference Include="..\E.ABP.Framework.SqlSugarCore\E.ABP.Framework.SqlSugarCore.csproj" />
+    <ProjectReference Include="..\E.ABP.Framework.SqlSugarCore.Abstractions\E.ABP.Framework.SqlSugarCore.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

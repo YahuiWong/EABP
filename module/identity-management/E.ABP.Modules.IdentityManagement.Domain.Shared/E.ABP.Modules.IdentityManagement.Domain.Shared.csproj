@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <Compile Remove="Authorization\**" />
+        <EmbeddedResource Remove="Authorization\**" />
+        <None Remove="Authorization\**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Volo.Abp.Ddd.Domain.Shared" Version="$(AbpVersion)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Mapster\E.ABP.Framework.Mapster.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Settings\E.ABP.Framework.Settings.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.SqlSugarCore.Abstractions\E.ABP.Framework.SqlSugarCore.Abstractions.csproj" />
+    </ItemGroup>
+</Project>

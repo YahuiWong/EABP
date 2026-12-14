@@ -1,0 +1,54 @@
+﻿**/.dockerignore
+**/.env
+**/.git
+**/.gitignore
+**/.project
+**/.settings
+**/.toolstarget
+**/.vs
+**/.vscode
+**/.idea
+**/*.*proj.user
+**/*.dbmdl
+**/*.jfm
+**/azds.yaml
+**/bin
+**/charts
+**/docker-compose*
+**/Dockerfile*
+**/node_modules
+**/npm-debug.log
+**/obj
+**/secrets.dev.yaml
+**/values.dev.yaml
+LICENSE
+README.md
+
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+  
+.user
+*.user
+*.db
+*.txt
+
+# Local research/reference and runtime outputs (keep out of git history)
+/_references/
+/abp.io.ref.md
+/logs/
+**/logs/
+
+# Local task/test/runtime artifacts that are not needed for image build
+/.artifacts/
+/.docker-runtime/
+# **/.para/ 而非 /.para/：后者只匹配仓库根，管不到子目录 —— 与 .gitignore
+# 里修掉的是同一个毛病。子目录下的 PARA / skills 笔记不该进构建上下文。
+**/.para/
+**/.skills/
+/.tmp/
+/tests/
+/test/
+/docs/

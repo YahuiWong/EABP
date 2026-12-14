@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Ddd.Application\E.ABP.Framework.Ddd.Application.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.EventBus\E.ABP.Framework.EventBus.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.SettingManagement.Application.Contracts\E.ABP.Modules.SettingManagement.Application.Contracts.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.SettingManagement.Domain\E.ABP.Modules.SettingManagement.Domain.csproj" />
+    </ItemGroup>
+</Project>

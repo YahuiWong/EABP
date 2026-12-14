@@ -1,0 +1,160 @@
+name: Quality Gate
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+
+jobs:
+  dotnet-test-matrix:
+    name: dotnet-${{ matrix.name }}
+    runs-on: ubuntu-latest
+    # E.ABP.Framework.Caching.FreeRedis.Test 的 RedisTest.TestSimpleSetGet 会真连
+    # 127.0.0.1:6379（见该项目的 appsettings.Development.json）。没有这个服务容器时
+    # 它必然 SocketError，矩阵在 main 上就是红的。
+    #
+    # services 是 job 级的，矩阵是单一 job 定义，所以 33 格都会带上 Redis。
+    # redis:7-alpine 冷启动约 1s，代价可接受；换来的是「矩阵里任何一格需要缓存
+    # 都能直接用」，不必为单个项目再拆一个 job。
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    strategy:
+      fail-fast: false
+      matrix:
+        # 覆盖 tests/ 下全部 33 个测试项目，一个项目一个 job。
+        #
+        # 与 dotnet.yml 的关系：dotnet.yml 跑全量 E.ABP.slnx，所以本矩阵在
+        # 「覆盖面」上是重复的。它保留的价值只有两点 —— 并行，以及失败时
+        # 直接告诉你是哪个模块挂了，不用在一大坨输出里翻。
+        # 代价是每个 PR 多 33 个 job。
+        #
+        # 新增测试项目时必须同步加进这里，否则 tools/testing/verify-doc-claims.sh
+        # 会报「测试矩阵未覆盖全部测试项目」。
+        include:
+          - name: e-abp-cli
+            project: tests/E.ABP.Cli.Test/E.ABP.Cli.Test.csproj
+          - name: framework-architecture
+            project: tests/E.ABP.Framework.Architecture.Test/E.ABP.Framework.Architecture.Test.csproj
+          - name: framework-backgroundworkers-hangfire
+            project: tests/E.ABP.Framework.BackgroundWorkers.Hangfire.Test/E.ABP.Framework.BackgroundWorkers.Hangfire.Test.csproj
+          - name: framework-blobstoring-qiniu
+            project: tests/E.ABP.Framework.BlobStoring.Qiniu.Test/E.ABP.Framework.BlobStoring.Qiniu.Test.csproj
+          - name: framework-caching-freeredis
+            project: tests/E.ABP.Framework.Caching.FreeRedis.Test/E.ABP.Framework.Caching.FreeRedis.Test.csproj
+          - name: framework-core
+            project: tests/E.ABP.Framework.Core.Test/E.ABP.Framework.Core.Test.csproj
+          - name: framework-eventbus
+            project: tests/E.ABP.Framework.EventBus.Test/E.ABP.Framework.EventBus.Test.csproj
+          - name: framework-grpc
+            project: tests/E.ABP.Framework.Grpc.Test/E.ABP.Framework.Grpc.Test.csproj
+          - name: framework-idgenerator
+            project: tests/E.ABP.Framework.IdGenerator.Test/E.ABP.Framework.IdGenerator.Test.csproj
+          - name: framework-mapster
+            project: tests/E.ABP.Framework.Mapster.Test/E.ABP.Framework.Mapster.Test.csproj
+          - name: framework-rbac-web
+            project: tests/E.ABP.Framework.Rbac.Web.Test/E.ABP.Framework.Rbac.Web.Test.csproj
+          - name: framework-sqlsugarcore
+            project: tests/E.ABP.Framework.SqlSugarCore.Test/E.ABP.Framework.SqlSugarCore.Test.csproj
+          - name: auditlogging
+            project: tests/E.ABP.Modules.AuditLogging.Application.Test/E.ABP.Modules.AuditLogging.Application.Test.csproj
+          - name: bpmmanagement
+            project: tests/E.ABP.Modules.BpmManagement.Application.Test/E.ABP.Modules.BpmManagement.Application.Test.csproj
+          - name: chatmanagement
+            project: tests/E.ABP.Modules.ChatManagement.Application.Test/E.ABP.Modules.ChatManagement.Application.Test.csproj
+          - name: chatmanagement-web
+            project: tests/E.ABP.Modules.ChatManagement.Web.Test/E.ABP.Modules.ChatManagement.Web.Test.csproj
+          - name: cmsmanagement
+            project: tests/E.ABP.Modules.CmsManagement.Application.Test/E.ABP.Modules.CmsManagement.Application.Test.csproj
+          - name: emailmanagement
+            project: tests/E.ABP.Modules.EmailManagement.Application.Test/E.ABP.Modules.EmailManagement.Application.Test.csproj
+          - name: featuremanagement
+            project: tests/E.ABP.Modules.FeatureManagement.Application.Test/E.ABP.Modules.FeatureManagement.Application.Test.csproj
+          - name: filemanagement
+            project: tests/E.ABP.Modules.FileManagement.Application.Test/E.ABP.Modules.FileManagement.Application.Test.csproj
+          - name: gdprmanagement
+            project: tests/E.ABP.Modules.GdprManagement.Application.Test/E.ABP.Modules.GdprManagement.Application.Test.csproj
+          - name: gdprmanagement-web
+            project: tests/E.ABP.Modules.GdprManagement.Web.Test/E.ABP.Modules.GdprManagement.Web.Test.csproj
+          - name: languagemanagement
+            project: tests/E.ABP.Modules.LanguageManagement.Application.Test/E.ABP.Modules.LanguageManagement.Application.Test.csproj
+          - name: notificationmanagement
+            project: tests/E.ABP.Modules.NotificationManagement.Application.Test/E.ABP.Modules.NotificationManagement.Application.Test.csproj
+          - name: openiddictmanagement
+            project: tests/E.ABP.Modules.OpenIddictManagement.Application.Test/E.ABP.Modules.OpenIddictManagement.Application.Test.csproj
+          - name: paymentmanagement
+            project: tests/E.ABP.Modules.PaymentManagement.Application.Test/E.ABP.Modules.PaymentManagement.Application.Test.csproj
+          - name: reportmanagement
+            project: tests/E.ABP.Modules.ReportManagement.Application.Test/E.ABP.Modules.ReportManagement.Application.Test.csproj
+          - name: saasmanagement
+            project: tests/E.ABP.Modules.SaasManagement.Application.Test/E.ABP.Modules.SaasManagement.Application.Test.csproj
+          - name: sagamanagement
+            project: tests/E.ABP.Modules.SagaManagement.Application.Test/E.ABP.Modules.SagaManagement.Application.Test.csproj
+          - name: settingmanagement
+            project: tests/E.ABP.Modules.SettingManagement.Application.Test/E.ABP.Modules.SettingManagement.Application.Test.csproj
+          - name: tenantmanagement
+            project: tests/E.ABP.Modules.TenantManagement.Application.Test/E.ABP.Modules.TenantManagement.Application.Test.csproj
+          - name: texttemplatemanagement
+            project: tests/E.ABP.Modules.TextTemplateManagement.Application.Test/E.ABP.Modules.TextTemplateManagement.Application.Test.csproj
+          - name: workflowmanagement
+            project: tests/E.ABP.Modules.WorkflowManagement.Application.Test/E.ABP.Modules.WorkflowManagement.Application.Test.csproj
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          # 必须与 global.json 一致：SDK 锁 10.0.100（rollForward: latestMinor），
+          # 目标框架 net10.0。装 9.0.x 会被 global.json 直接拒绝。
+          dotnet-version: 10.0.x
+      - name: Restore ${{ matrix.name }}
+        # 只还原本 job 要测的那个项目及其 ProjectReference 闭包。
+        # 早先这里写的是 restore E.ABP.slnx（整个解决方案 168 个项目），
+        # 矩阵扩到 33 个 job 后等于把全量还原重复做了 33 遍。
+        run: dotnet restore "${{ matrix.project }}"
+      - name: Test ${{ matrix.name }}
+        run: dotnet test "${{ matrix.project }}" -c Release --no-restore
+
+  vue-unit-test:
+    name: vue-unit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vue3-element-admin-ts
+    steps:
+      - uses: actions/checkout@v4
+      # pnpm 必须排在 setup-node 之前。setup-node 的 `cache: pnpm` 需要先找到
+      # pnpm 可执行文件才能算出缓存键 —— 顺序反了就会报
+      # "Unable to locate executable file: pnpm"，这个 job 永远不可能通过。
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: vue3-element-admin-ts/pnpm-lock.yaml
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Unit Test
+        run: pnpm test:unit
+
+  doc-claims:
+    name: doc-claims
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify README / THIRD-PARTY-NOTICES numeric claims
+        # README 与第三方声明里的数字断言没有任何东西守着时必然漂 ——
+        # 本项目真实发生过。这一步把它们变成机器可校验的，漂移直接拦在 PR 上。
+        run: bash ./tools/testing/verify-doc-claims.sh

@@ -1,0 +1,36 @@
+<Project>
+    <!--
+        NuGet 打包元数据的单一定义点。
+
+        为什么单独成文件而不是写进 common.props：
+        有 3 个项目（CmsManagement.Grpc.Contracts、E.ABP.Cli、E.ABP.Cli.Test）
+        并不引入 common.props —— 它们各自重复声明了 TargetFramework 等基础属性。
+        若把元数据塞进 common.props，这 3 个项目就会静默地缺少作者与许可证信息，
+        打出来的包在 nuget.org 上没有 LICENSE 标记。
+        本文件只含打包元数据，不含 TargetFramework / FrameworkReference 等会改变
+        编译行为的属性，因此可以被任何项目安全引入。
+
+        引入方式：common.props 引入它；上述 3 个项目直接引入它。
+    -->
+
+    <PropertyGroup>
+        <Authors>YahuiWong</Authors>
+        <Copyright>Copyright © 2026 YahuiWong</Copyright>
+
+        <!--
+            SPDX 表达式。必须与仓库根目录 LICENSE 文件的实际许可证一致 ——
+            两处不一致时，NuGet 客户端展示的是这里，而法律约束来自 LICENSE。
+            注意：本项目依赖 LGPL-3.0 授权的 ABP Framework，但那是「引用」而非
+            「派生」，因此本项目整体仍可按 Apache-2.0 发布。
+        -->
+        <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+
+        <PackageTags>abp;ddd;modular-monolith;sqlsugar;multi-tenant</PackageTags>
+        <Description>基于 ABP Framework 与 SqlSugar 的多租户模块化单体（DDD 分层）。</Description>
+
+        <!--
+            不默认打包 README：仓库内多数项目是模块而非独立产品，
+            逐个塞同一份根 README 反而误导使用者。需要时由具体项目自行开启。
+        -->
+    </PropertyGroup>
+</Project>

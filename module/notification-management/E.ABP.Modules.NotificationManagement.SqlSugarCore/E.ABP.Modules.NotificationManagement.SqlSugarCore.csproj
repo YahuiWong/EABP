@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.SqlSugarCore\E.ABP.Framework.SqlSugarCore.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.NotificationManagement.Domain\E.ABP.Modules.NotificationManagement.Domain.csproj" />
+    </ItemGroup>
+</Project>

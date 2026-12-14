@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\common.props" />
+
+
+    <ItemGroup>
+        <!--    <PackageReference Include="SqlSugarCoreNoDrive" Version="$(SqlSugarVersion)" />-->
+
+        <PackageReference Include="SqlSugarCore" Version="$(SqlSugarVersion)" />
+
+        <!--
+          SqlSugarCore 5.1.4.214 的传递依赖带入了若干有已知漏洞的版本：
+            Oracle.ManagedDataAccess.Core 23.8.0   -> System.Security.Cryptography.Pkcs 8.0.1
+            Microsoft.Data.Sqlite 9.0.0            -> SQLitePCLRaw.lib.e_sqlite3 2.1.10
+            （直接依赖）                            -> MySqlConnector 2.4.0 / 2.2.5
+          这里显式钉到各自的修复版本。NuGet 的「最近者优先」规则会让这些直接引用
+          覆盖更深层的传递版本。升级 SqlSugarCore 后应重新评估是否可以移除。
+        -->
+        <PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.2" />
+        <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
+        <PackageReference Include="MySqlConnector" Version="2.6.1" />
+
+        <PackageReference Include="Volo.Abp.Ddd.Domain" Version="$(AbpVersion)" />
+    </ItemGroup>
+
+
+    <ItemGroup>
+      <ProjectReference Include="..\E.ABP.Framework.Core\E.ABP.Framework.Core.csproj" />
+    </ItemGroup>
+
+</Project>

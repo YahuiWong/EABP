@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <PackageReference Include="Volo.Abp.Ddd.Domain" Version="$(AbpVersion)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\E.ABP.Modules.FileManagement.Domain.Shared\E.ABP.Modules.FileManagement.Domain.Shared.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.BlobStoring.Abstractions\E.ABP.Framework.BlobStoring.Abstractions.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.SqlSugarCore.Abstractions\E.ABP.Framework.SqlSugarCore.Abstractions.csproj" />
+    </ItemGroup>
+</Project>
