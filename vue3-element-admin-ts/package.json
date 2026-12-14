@@ -47,7 +47,7 @@
     "default-passive-events": "^2.0.0",
     "element-plus": "^2.9.3",
     "nprogress": "^0.2.0",
-    "path-to-regexp": "^8.2.0",
+    "path-to-regexp": "^9.0.1",
     "pinia": "^2.3.0",
     "qs": "^6.14.0",
     "vue": "^3.5.13",
