@@ -1,0 +1,27 @@
+dn: ou=users,dc=eabp,dc=local
+objectClass: organizationalUnit
+ou: users
+
+dn: uid=ldapviewer,ou=users,dc=eabp,dc=local
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+cn: LDAP Viewer
+sn: Viewer
+uid: ldapviewer
+mail: ldapviewer@eabp.local
+userPassword: admin
+displayName: LDAP Viewer
+
+dn: uid=ldapops,ou=users,dc=eabp,dc=local
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+cn: LDAP Ops
+sn: Ops
+uid: ldapops
+mail: ldapops@eabp.local
+userPassword: admin
+displayName: LDAP Ops

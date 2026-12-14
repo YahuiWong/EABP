@@ -1,0 +1,233 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/framework/">
+    <Project Path="framework/E.ABP.Framework.AspNetCore/E.ABP.Framework.AspNetCore.csproj" />
+    <Project Path="framework/E.ABP.Framework.BackgroundWorkers.Hangfire/E.ABP.Framework.BackgroundWorkers.Hangfire.csproj" />
+    <Project Path="framework/E.ABP.Framework.BlobStoring.Abstractions/E.ABP.Framework.BlobStoring.Abstractions.csproj" />
+    <Project Path="framework/E.ABP.Framework.BlobStoring.Qiniu/E.ABP.Framework.BlobStoring.Qiniu.csproj" />
+    <Project Path="framework/E.ABP.Framework.Caching.FreeRedis/E.ABP.Framework.Caching.FreeRedis.csproj" />
+    <Project Path="framework/E.ABP.Framework.Core/E.ABP.Framework.Core.csproj" />
+    <Project Path="framework/E.ABP.Framework.DbMigrator/E.ABP.Framework.DbMigrator.csproj" />
+    <Project Path="framework/E.ABP.Framework.Ddd.Application.Contracts/E.ABP.Framework.Ddd.Application.Contracts.csproj" />
+    <Project Path="framework/E.ABP.Framework.Ddd.Application/E.ABP.Framework.Ddd.Application.csproj" />
+    <Project Path="framework/E.ABP.Framework.DingTalkNotice/E.ABP.Framework.DingTalkNotice.csproj" />
+    <Project Path="framework/E.ABP.Framework.Email/E.ABP.Framework.Email.csproj" />
+    <Project Path="framework/E.ABP.Framework.EventBus/E.ABP.Framework.EventBus.csproj" />
+    <Project Path="framework/E.ABP.Framework.Gateway/E.ABP.Framework.Gateway.csproj" />
+    <Project Path="framework/E.ABP.Framework.Grpc/E.ABP.Framework.Grpc.csproj" />
+    <Project Path="framework/E.ABP.Framework.IdGenerator/E.ABP.Framework.IdGenerator.csproj" />
+    <Project Path="framework/E.ABP.Framework.Mapster/E.ABP.Framework.Mapster.csproj" />
+    <Project Path="framework/E.ABP.Framework.Settings/E.ABP.Framework.Settings.csproj" />
+    <Project Path="framework/E.ABP.Framework.SqlSugarCore.Abstractions/E.ABP.Framework.SqlSugarCore.Abstractions.csproj" />
+    <Project Path="framework/E.ABP.Framework.SqlSugarCore/E.ABP.Framework.SqlSugarCore.csproj" />
+    <Project Path="framework/E.ABP.Framework.WebSocket/E.ABP.Framework.WebSocket.csproj" />
+    <Project Path="tests/E.ABP.Framework.BlobStoring.Qiniu.Test/E.ABP.Framework.BlobStoring.Qiniu.Test.csproj" />
+    <Project Path="tests/E.ABP.Framework.EventBus.Test/E.ABP.Framework.EventBus.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/" />
+  <Folder Name="/module/admin/">
+    <Project Path="module/admin/E.ABP.Modules.Admin.DbMigrator.Host/E.ABP.Modules.Admin.DbMigrator.Host.csproj" />
+    <Project Path="module/admin/E.ABP.Modules.Admin.Domain.Shared/E.ABP.Modules.Admin.Domain.Shared.csproj" />
+    <Project Path="module/admin/E.ABP.Modules.Admin.Web/E.ABP.Modules.Admin.Web.csproj" />
+  </Folder>
+  <Folder Name="/module/admin-management/">
+    <Project Path="module/admin-management/E.ABP.Modules.AdminManagement.Application.Contracts/E.ABP.Modules.AdminManagement.Application.Contracts.csproj" />
+    <Project Path="module/admin-management/E.ABP.Modules.AdminManagement.Application/E.ABP.Modules.AdminManagement.Application.csproj" />
+    <Project Path="module/admin-management/E.ABP.Modules.AdminManagement.SqlSugarCore/E.ABP.Modules.AdminManagement.SqlSugarCore.csproj" />
+  </Folder>
+  <Folder Name="/module/account-management/">
+    <Project Path="module/account-management/E.ABP.Modules.AccountManagement.Application/E.ABP.Modules.AccountManagement.Application.csproj" />
+  </Folder>
+  <Folder Name="/module/gateway/">
+    <Project Path="module/gateway/E.ABP.Modules.Gateway.Web/E.ABP.Modules.Gateway.Web.csproj" />
+  </Folder>
+  <Folder Name="/module/identity-management/">
+    <Project Path="module/identity-management/E.ABP.Modules.IdentityManagement.Application.Contracts/E.ABP.Modules.IdentityManagement.Application.Contracts.csproj" />
+    <Project Path="module/identity-management/E.ABP.Modules.IdentityManagement.Application/E.ABP.Modules.IdentityManagement.Application.csproj" />
+    <Project Path="module/identity-management/E.ABP.Modules.IdentityManagement.Domain.Shared/E.ABP.Modules.IdentityManagement.Domain.Shared.csproj" />
+    <Project Path="module/identity-management/E.ABP.Modules.IdentityManagement.Domain/E.ABP.Modules.IdentityManagement.Domain.csproj" />
+    <Project Path="module/identity-management/E.ABP.Modules.IdentityManagement.SqlSugarCore/E.ABP.Modules.IdentityManagement.SqlSugarCore.csproj" />
+  </Folder>
+  <Folder Name="/module/audit-logging/">
+    <Project Path="module/audit-logging/E.ABP.Modules.AuditLogging.Application.Contracts/E.ABP.Modules.AuditLogging.Application.Contracts.csproj" />
+    <Project Path="module/audit-logging/E.ABP.Modules.AuditLogging.Application/E.ABP.Modules.AuditLogging.Application.csproj" />
+    <Project Path="module/audit-logging/E.ABP.Modules.AuditLogging.Domain.Shared/E.ABP.Modules.AuditLogging.Domain.Shared.csproj" />
+    <Project Path="module/audit-logging/E.ABP.Modules.AuditLogging.Domain/E.ABP.Modules.AuditLogging.Domain.csproj" />
+    <Project Path="module/audit-logging/E.ABP.Modules.AuditLogging.SqlSugarCore/E.ABP.Modules.AuditLogging.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.AuditLogging.Application.Test/E.ABP.Modules.AuditLogging.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/cms-management/">
+    <Project Path="module/cms-management/E.ABP.Modules.CmsManagement.Application.Contracts/E.ABP.Modules.CmsManagement.Application.Contracts.csproj" />
+    <Project Path="module/cms-management/E.ABP.Modules.CmsManagement.Application/E.ABP.Modules.CmsManagement.Application.csproj" />
+    <Project Path="module/cms-management/E.ABP.Modules.CmsManagement.Domain.Shared/E.ABP.Modules.CmsManagement.Domain.Shared.csproj" />
+    <Project Path="module/cms-management/E.ABP.Modules.CmsManagement.Domain/E.ABP.Modules.CmsManagement.Domain.csproj" />
+    <Project Path="module/cms-management/E.ABP.Modules.CmsManagement.Grpc.Contracts/E.ABP.Modules.CmsManagement.Grpc.Contracts.csproj" />
+    <Project Path="module/cms-management/E.ABP.Modules.CmsManagement.SqlSugarCore/E.ABP.Modules.CmsManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.CmsManagement.Application.Test/E.ABP.Modules.CmsManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/cms-site/">
+    <Project Path="module/cms-site/E.ABP.Modules.Cms.Site.Web/E.ABP.Modules.Cms.Site.Web.csproj" />
+  </Folder>
+  <Folder Name="/module/cms/">
+    <Project Path="module/cms/E.ABP.Modules.Cms.DbMigrator.Host/E.ABP.Modules.Cms.DbMigrator.Host.csproj" />
+    <Project Path="module/cms/E.ABP.Modules.Cms.Web/E.ABP.Modules.Cms.Web.csproj" />
+  </Folder>
+  <Folder Name="/module/email-management/">
+    <Project Path="module/email-management/E.ABP.Modules.EmailManagement.Application.Contracts/E.ABP.Modules.EmailManagement.Application.Contracts.csproj" />
+    <Project Path="module/email-management/E.ABP.Modules.EmailManagement.Application/E.ABP.Modules.EmailManagement.Application.csproj" />
+    <Project Path="module/email-management/E.ABP.Modules.EmailManagement.Domain.Shared/E.ABP.Modules.EmailManagement.Domain.Shared.csproj" />
+    <Project Path="module/email-management/E.ABP.Modules.EmailManagement.Domain/E.ABP.Modules.EmailManagement.Domain.csproj" />
+    <Project Path="module/email-management/E.ABP.Modules.EmailManagement.SqlSugarCore/E.ABP.Modules.EmailManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.EmailManagement.Application.Test/E.ABP.Modules.EmailManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/feature-management/">
+    <Project Path="module/feature-management/E.ABP.Modules.FeatureManagement.Application.Contracts/E.ABP.Modules.FeatureManagement.Application.Contracts.csproj" />
+    <Project Path="module/feature-management/E.ABP.Modules.FeatureManagement.Application/E.ABP.Modules.FeatureManagement.Application.csproj" />
+    <Project Path="module/feature-management/E.ABP.Modules.FeatureManagement.Domain.Shared/E.ABP.Modules.FeatureManagement.Domain.Shared.csproj" />
+    <Project Path="module/feature-management/E.ABP.Modules.FeatureManagement.Domain/E.ABP.Modules.FeatureManagement.Domain.csproj" />
+    <Project Path="module/feature-management/E.ABP.Modules.FeatureManagement.SqlSugarCore/E.ABP.Modules.FeatureManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.FeatureManagement.Application.Test/E.ABP.Modules.FeatureManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/file-management/">
+    <Project Path="module/file-management/E.ABP.Modules.FileManagement.Application.Contracts/E.ABP.Modules.FileManagement.Application.Contracts.csproj" />
+    <Project Path="module/file-management/E.ABP.Modules.FileManagement.Application/E.ABP.Modules.FileManagement.Application.csproj" />
+    <Project Path="module/file-management/E.ABP.Modules.FileManagement.Domain.Shared/E.ABP.Modules.FileManagement.Domain.Shared.csproj" />
+    <Project Path="module/file-management/E.ABP.Modules.FileManagement.Domain/E.ABP.Modules.FileManagement.Domain.csproj" />
+    <Project Path="module/file-management/E.ABP.Modules.FileManagement.SqlSugarCore/E.ABP.Modules.FileManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.FileManagement.Application.Test/E.ABP.Modules.FileManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/language-management/">
+    <Project Path="module/language-management/E.ABP.Modules.LanguageManagement.Application.Contracts/E.ABP.Modules.LanguageManagement.Application.Contracts.csproj" />
+    <Project Path="module/language-management/E.ABP.Modules.LanguageManagement.Application/E.ABP.Modules.LanguageManagement.Application.csproj" />
+    <Project Path="module/language-management/E.ABP.Modules.LanguageManagement.Domain.Shared/E.ABP.Modules.LanguageManagement.Domain.Shared.csproj" />
+    <Project Path="module/language-management/E.ABP.Modules.LanguageManagement.Domain/E.ABP.Modules.LanguageManagement.Domain.csproj" />
+    <Project Path="module/language-management/E.ABP.Modules.LanguageManagement.SqlSugarCore/E.ABP.Modules.LanguageManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.LanguageManagement.Application.Test/E.ABP.Modules.LanguageManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/notification-management/">
+    <Project Path="module/notification-management/E.ABP.Modules.NotificationManagement.Application.Contracts/E.ABP.Modules.NotificationManagement.Application.Contracts.csproj" />
+    <Project Path="module/notification-management/E.ABP.Modules.NotificationManagement.Application/E.ABP.Modules.NotificationManagement.Application.csproj" />
+    <Project Path="module/notification-management/E.ABP.Modules.NotificationManagement.Domain.Shared/E.ABP.Modules.NotificationManagement.Domain.Shared.csproj" />
+    <Project Path="module/notification-management/E.ABP.Modules.NotificationManagement.Domain/E.ABP.Modules.NotificationManagement.Domain.csproj" />
+    <Project Path="module/notification-management/E.ABP.Modules.NotificationManagement.SqlSugarCore/E.ABP.Modules.NotificationManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.NotificationManagement.Application.Test/E.ABP.Modules.NotificationManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/openiddict-management/">
+    <Project Path="module/openiddict-management/E.ABP.Modules.OpenIddictManagement.Application.Contracts/E.ABP.Modules.OpenIddictManagement.Application.Contracts.csproj" />
+    <Project Path="module/openiddict-management/E.ABP.Modules.OpenIddictManagement.Application/E.ABP.Modules.OpenIddictManagement.Application.csproj" />
+    <Project Path="module/openiddict-management/E.ABP.Modules.OpenIddictManagement.Domain.Shared/E.ABP.Modules.OpenIddictManagement.Domain.Shared.csproj" />
+    <Project Path="module/openiddict-management/E.ABP.Modules.OpenIddictManagement.Domain/E.ABP.Modules.OpenIddictManagement.Domain.csproj" />
+    <Project Path="module/openiddict-management/E.ABP.Modules.OpenIddictManagement.SqlSugarCore/E.ABP.Modules.OpenIddictManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.OpenIddictManagement.Application.Test/E.ABP.Modules.OpenIddictManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/payment-management/">
+    <Project Path="module/payment-management/E.ABP.Modules.PaymentManagement.Application.Contracts/E.ABP.Modules.PaymentManagement.Application.Contracts.csproj" />
+    <Project Path="module/payment-management/E.ABP.Modules.PaymentManagement.Application/E.ABP.Modules.PaymentManagement.Application.csproj" />
+    <Project Path="module/payment-management/E.ABP.Modules.PaymentManagement.Domain.Shared/E.ABP.Modules.PaymentManagement.Domain.Shared.csproj" />
+    <Project Path="module/payment-management/E.ABP.Modules.PaymentManagement.Domain/E.ABP.Modules.PaymentManagement.Domain.csproj" />
+    <Project Path="module/payment-management/E.ABP.Modules.PaymentManagement.SqlSugarCore/E.ABP.Modules.PaymentManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.PaymentManagement.Application.Test/E.ABP.Modules.PaymentManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/saas-management/">
+    <Project Path="module/saas-management/E.ABP.Modules.SaasManagement.Application.Contracts/E.ABP.Modules.SaasManagement.Application.Contracts.csproj" />
+    <Project Path="module/saas-management/E.ABP.Modules.SaasManagement.Application/E.ABP.Modules.SaasManagement.Application.csproj" />
+    <Project Path="module/saas-management/E.ABP.Modules.SaasManagement.Domain.Shared/E.ABP.Modules.SaasManagement.Domain.Shared.csproj" />
+    <Project Path="module/saas-management/E.ABP.Modules.SaasManagement.Domain/E.ABP.Modules.SaasManagement.Domain.csproj" />
+    <Project Path="module/saas-management/E.ABP.Modules.SaasManagement.SqlSugarCore/E.ABP.Modules.SaasManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.SaasManagement.Application.Test/E.ABP.Modules.SaasManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/saga-management/">
+    <Project Path="module/saga-management/E.ABP.Modules.SagaManagement.Application.Contracts/E.ABP.Modules.SagaManagement.Application.Contracts.csproj" />
+    <Project Path="module/saga-management/E.ABP.Modules.SagaManagement.Application/E.ABP.Modules.SagaManagement.Application.csproj" />
+    <Project Path="module/saga-management/E.ABP.Modules.SagaManagement.Domain.Shared/E.ABP.Modules.SagaManagement.Domain.Shared.csproj" />
+    <Project Path="module/saga-management/E.ABP.Modules.SagaManagement.Domain/E.ABP.Modules.SagaManagement.Domain.csproj" />
+    <Project Path="module/saga-management/E.ABP.Modules.SagaManagement.SqlSugarCore/E.ABP.Modules.SagaManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.SagaManagement.Application.Test/E.ABP.Modules.SagaManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/setting-management/">
+    <Project Path="module/setting-management/E.ABP.Modules.SettingManagement.Application.Contracts/E.ABP.Modules.SettingManagement.Application.Contracts.csproj" />
+    <Project Path="module/setting-management/E.ABP.Modules.SettingManagement.Application/E.ABP.Modules.SettingManagement.Application.csproj" />
+    <Project Path="module/setting-management/E.ABP.Modules.SettingManagement.Domain.Shared/E.ABP.Modules.SettingManagement.Domain.Shared.csproj" />
+    <Project Path="module/setting-management/E.ABP.Modules.SettingManagement.Domain/E.ABP.Modules.SettingManagement.Domain.csproj" />
+    <Project Path="module/setting-management/E.ABP.Modules.SettingManagement.SqlSugarCore/E.ABP.Modules.SettingManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.SettingManagement.Application.Test/E.ABP.Modules.SettingManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/tenant-management/">
+    <Project Path="module/tenant-management/E.ABP.Modules.TenantManagement.Application.Contracts/E.ABP.Modules.TenantManagement.Application.Contracts.csproj" />
+    <Project Path="module/tenant-management/E.ABP.Modules.TenantManagement.Application/E.ABP.Modules.TenantManagement.Application.csproj" />
+    <Project Path="module/tenant-management/E.ABP.Modules.TenantManagement.Domain.Shared/E.ABP.Modules.TenantManagement.Domain.Shared.csproj" />
+    <Project Path="module/tenant-management/E.ABP.Modules.TenantManagement.Domain/E.ABP.Modules.TenantManagement.Domain.csproj" />
+    <Project Path="module/tenant-management/E.ABP.Modules.TenantManagement.SqlSugarCore/E.ABP.Modules.TenantManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.TenantManagement.Application.Test/E.ABP.Modules.TenantManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/text-template-management/">
+    <Project Path="module/text-template-management/E.ABP.Modules.TextTemplateManagement.Application.Contracts/E.ABP.Modules.TextTemplateManagement.Application.Contracts.csproj" />
+    <Project Path="module/text-template-management/E.ABP.Modules.TextTemplateManagement.Application/E.ABP.Modules.TextTemplateManagement.Application.csproj" />
+    <Project Path="module/text-template-management/E.ABP.Modules.TextTemplateManagement.Domain.Shared/E.ABP.Modules.TextTemplateManagement.Domain.Shared.csproj" />
+    <Project Path="module/text-template-management/E.ABP.Modules.TextTemplateManagement.Domain/E.ABP.Modules.TextTemplateManagement.Domain.csproj" />
+    <Project Path="module/text-template-management/E.ABP.Modules.TextTemplateManagement.SqlSugarCore/E.ABP.Modules.TextTemplateManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.TextTemplateManagement.Application.Test/E.ABP.Modules.TextTemplateManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/workflow-management/">
+    <Project Path="module/bpm-management/E.ABP.Modules.BpmManagement.Application.Contracts/E.ABP.Modules.BpmManagement.Application.Contracts.csproj" />
+    <Project Path="module/bpm-management/E.ABP.Modules.BpmManagement.Application/E.ABP.Modules.BpmManagement.Application.csproj" />
+    <Project Path="module/bpm-management/E.ABP.Modules.BpmManagement.Domain.Shared/E.ABP.Modules.BpmManagement.Domain.Shared.csproj" />
+    <Project Path="module/bpm-management/E.ABP.Modules.BpmManagement.Domain/E.ABP.Modules.BpmManagement.Domain.csproj" />
+    <Project Path="module/bpm-management/E.ABP.Modules.BpmManagement.SqlSugarCore/E.ABP.Modules.BpmManagement.SqlSugarCore.csproj" />
+    <Project Path="module/report-management/E.ABP.Modules.ReportManagement.Application.Contracts/E.ABP.Modules.ReportManagement.Application.Contracts.csproj" />
+    <Project Path="module/report-management/E.ABP.Modules.ReportManagement.Application/E.ABP.Modules.ReportManagement.Application.csproj" />
+    <Project Path="module/report-management/E.ABP.Modules.ReportManagement.Domain.Shared/E.ABP.Modules.ReportManagement.Domain.Shared.csproj" />
+    <Project Path="module/report-management/E.ABP.Modules.ReportManagement.Domain/E.ABP.Modules.ReportManagement.Domain.csproj" />
+    <Project Path="module/report-management/E.ABP.Modules.ReportManagement.SqlSugarCore/E.ABP.Modules.ReportManagement.SqlSugarCore.csproj" />
+    <Project Path="module/workflow-management/E.ABP.Modules.WorkflowManagement.Application.Contracts/E.ABP.Modules.WorkflowManagement.Application.Contracts.csproj" />
+    <Project Path="module/workflow-management/E.ABP.Modules.WorkflowManagement.Application/E.ABP.Modules.WorkflowManagement.Application.csproj" />
+    <Project Path="module/workflow-management/E.ABP.Modules.WorkflowManagement.Domain.Shared/E.ABP.Modules.WorkflowManagement.Domain.Shared.csproj" />
+    <Project Path="module/workflow-management/E.ABP.Modules.WorkflowManagement.Domain/E.ABP.Modules.WorkflowManagement.Domain.csproj" />
+    <Project Path="module/workflow-management/E.ABP.Modules.WorkflowManagement.SqlSugarCore/E.ABP.Modules.WorkflowManagement.SqlSugarCore.csproj" />
+    <Project Path="tests/E.ABP.Modules.BpmManagement.Application.Test/E.ABP.Modules.BpmManagement.Application.Test.csproj" />
+    <Project Path="tests/E.ABP.Modules.ReportManagement.Application.Test/E.ABP.Modules.ReportManagement.Application.Test.csproj" />
+    <Project Path="tests/E.ABP.Modules.WorkflowManagement.Application.Test/E.ABP.Modules.WorkflowManagement.Application.Test.csproj" />
+  </Folder>
+  <Folder Name="/module/chat-management/">
+    <Project Path="module/chat-management/E.ABP.Modules.ChatManagement.Application/E.ABP.Modules.ChatManagement.Application.csproj" />
+    <Project Path="module/chat-management/E.ABP.Modules.ChatManagement.DbMigrator.Host/E.ABP.Modules.ChatManagement.DbMigrator.Host.csproj" />
+    <Project Path="module/chat-management/E.ABP.Modules.ChatManagement.Domain/E.ABP.Modules.ChatManagement.Domain.csproj" />
+    <Project Path="module/chat-management/E.ABP.Modules.ChatManagement.DomainShared/E.ABP.Modules.ChatManagement.DomainShared.csproj" />
+    <Project Path="module/chat-management/E.ABP.Modules.ChatManagement.SqlSugarCore/E.ABP.Modules.ChatManagement.SqlSugarCore.csproj" />
+    <Project Path="module/chat-management/E.ABP.Modules.ChatManagement.Web/E.ABP.Modules.ChatManagement.Web.csproj" />
+  </Folder>
+  <Folder Name="/module/gdpr-management/">
+    <Project Path="module/gdpr-management/E.ABP.Modules.GdprManagement.Application.Contracts/E.ABP.Modules.GdprManagement.Application.Contracts.csproj" />
+    <Project Path="module/gdpr-management/E.ABP.Modules.GdprManagement.Application/E.ABP.Modules.GdprManagement.Application.csproj" />
+    <Project Path="module/gdpr-management/E.ABP.Modules.GdprManagement.Domain.Shared/E.ABP.Modules.GdprManagement.Domain.Shared.csproj" />
+    <Project Path="module/gdpr-management/E.ABP.Modules.GdprManagement.Domain/E.ABP.Modules.GdprManagement.Domain.csproj" />
+    <Project Path="module/gdpr-management/E.ABP.Modules.GdprManagement.SqlSugarCore/E.ABP.Modules.GdprManagement.SqlSugarCore.csproj" />
+    <Project Path="module/gdpr-management/E.ABP.Modules.GdprManagement.Web/E.ABP.Modules.GdprManagement.Web.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="compose.yaml" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/E.ABP.Framework.Architecture.Test/E.ABP.Framework.Architecture.Test.csproj" />
+    <Project Path="tests/E.ABP.Framework.BackgroundWorkers.Hangfire.Test/E.ABP.Framework.BackgroundWorkers.Hangfire.Test.csproj" />
+    <Project Path="tests/E.ABP.Framework.Caching.FreeRedis.Test/E.ABP.Framework.Caching.FreeRedis.Test.csproj" />
+    <Project Path="tests/E.ABP.Framework.Core.Test/E.ABP.Framework.Core.Test.csproj" />
+    <Project Path="tests/E.ABP.Framework.Grpc.Test/E.ABP.Framework.Grpc.Test.csproj" />
+    <Project Path="tests/E.ABP.Framework.IdGenerator.Test/E.ABP.Framework.IdGenerator.Test.csproj" />
+    <Project Path="tests/E.ABP.Framework.Mapster.Test/E.ABP.Framework.Mapster.Test.csproj" />
+    <Project Path="tests/E.ABP.Framework.Rbac.Web.Test/E.ABP.Framework.Rbac.Web.Test.csproj" />
+    <Project Path="tests/E.ABP.Framework.SqlSugarCore.Test/E.ABP.Framework.SqlSugarCore.Test.csproj" />
+    <Project Path="tests/E.ABP.Modules.ChatManagement.Application.Test/E.ABP.Modules.ChatManagement.Application.Test.csproj" />
+    <Project Path="tests/E.ABP.Modules.ChatManagement.Web.Test/E.ABP.Modules.ChatManagement.Web.Test.csproj" />
+    <Project Path="tests/E.ABP.Modules.GdprManagement.Application.Test/E.ABP.Modules.GdprManagement.Application.Test.csproj" />
+    <Project Path="tests/E.ABP.Modules.GdprManagement.Web.Test/E.ABP.Modules.GdprManagement.Web.Test.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tests/E.ABP.Cli.Test/E.ABP.Cli.Test.csproj" />
+    <Project Path="tools/E.ABP.Cli/E.ABP.Cli.csproj" />
+  </Folder>
+</Solution>

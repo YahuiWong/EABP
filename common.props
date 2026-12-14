@@ -1,0 +1,40 @@
+<Project>
+    <Import Project="usings.props" />
+    <Import Project="version.props" />
+    <Import Project="package-metadata.props" />
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <LangVersion>latest</LangVersion>
+        <VersionPrefix Condition="'$(VersionPrefix)' == ''">$(PackageVersionPrefix)</VersionPrefix>
+        <Version Condition="'$(Version)' == ''">$(VersionPrefix)</Version>
+        <NoWarn>$(NoWarn);CS1591;CS8618;CS1998;CS8604;CS8620;CS8600;CS8602</NoWarn>
+        <AbpProjectType>app</AbpProjectType>
+        <RepositoryUrl Condition="'$(RepositoryUrl)' == ''">https://github.com/YahuiWong/EABP</RepositoryUrl>
+        <RepositoryType Condition="'$(RepositoryType)' == ''">git</RepositoryType>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <PackageProjectUrl Condition="'$(PackageProjectUrl)' == ''">https://github.com/YahuiWong/EABP</PackageProjectUrl>
+
+        <PublishDocumentationFiles>true</PublishDocumentationFiles>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <Target Name="NoWarnOnRazorViewImportedTypeConflicts" BeforeTargets="RazorCoreCompile">
+        <PropertyGroup>
+            <NoWarn>$(NoWarn);0436</NoWarn>
+        </PropertyGroup>
+    </Target>
+
+    <ItemGroup>
+        <Content Remove="$(UserProfile)\.nuget\packages\*\*\contentFiles\any\*\*.abppkg*.json" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" Condition="'$(UsingMicrosoftNETSdkWeb)' != 'true'" />
+    </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <PackageReference Include="Lazy.Captcha.Core" Version="2.2.2" />
+        <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+        <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="2.88.9" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Ddd.Application\E.ABP.Framework.Ddd.Application.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Email\E.ABP.Framework.Email.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.SqlSugarCore.Abstractions\E.ABP.Framework.SqlSugarCore.Abstractions.csproj" />
+        <ProjectReference Include="..\..\identity-management\E.ABP.Modules.IdentityManagement.Application.Contracts\E.ABP.Modules.IdentityManagement.Application.Contracts.csproj" />
+        <ProjectReference Include="..\..\identity-management\E.ABP.Modules.IdentityManagement.Domain\E.ABP.Modules.IdentityManagement.Domain.csproj" />
+    </ItemGroup>
+</Project>

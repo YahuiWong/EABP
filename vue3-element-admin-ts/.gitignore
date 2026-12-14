@@ -1,0 +1,41 @@
+# Logs
+# 必须写成 /logs 而不是 logs：后者会匹配任意层级里名为 logs 的路径段，
+# 曾把源码目录 src/views/monitor/logs/ 整个忽略掉 —— 而 src/router/index.ts
+# 正是动态 import 那个目录下的页面，导致全新克隆无法构建前端。
+/logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+
+/cypress/videos/
+/cypress/screenshots/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+*.tsbuildinfo
+._*
+src/types/auto-imports.d.ts
+src/types/components.d.ts
+.eslintcache
+.stylelintcache
+playwright-report
+test-results
+tests/e2e/.auth

@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\common.props" />
+
+
+
+    <ItemGroup>
+        <PackageReference Include="FreeRedis" Version="1.5.5" />
+        <PackageReference Include="FreeRedis.DistributedCache" Version="1.5.2" />
+        <PackageReference Include="Volo.Abp.Caching" Version="$(AbpVersion)" />
+    </ItemGroup>
+</Project>

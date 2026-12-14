@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\common.props" />
+
+    <ItemGroup>
+        <PackageReference Include="MiniExcel" Version="1.42.0" />
+        <PackageReference Include="Volo.Abp.Ddd.Application" Version="$(AbpVersion)" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\E.ABP.Framework.Ddd.Application.Contracts\E.ABP.Framework.Ddd.Application.Contracts.csproj" />
+    </ItemGroup>
+</Project>

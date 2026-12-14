@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Ddd.Application\E.ABP.Framework.Ddd.Application.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.SqlSugarCore.Abstractions\E.ABP.Framework.SqlSugarCore.Abstractions.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.WebSocket\E.ABP.Framework.WebSocket.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.NotificationManagement.Application.Contracts\E.ABP.Modules.NotificationManagement.Application.Contracts.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.NotificationManagement.Domain\E.ABP.Modules.NotificationManagement.Domain.csproj" />
+    </ItemGroup>
+</Project>

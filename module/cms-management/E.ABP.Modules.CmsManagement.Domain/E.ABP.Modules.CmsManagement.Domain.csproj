@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\..\common.props" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\E.ABP.Modules.CmsManagement.Domain.Shared\E.ABP.Modules.CmsManagement.Domain.Shared.csproj" />
+    <ProjectReference Include="..\..\..\framework\E.ABP.Framework.SqlSugarCore.Abstractions\E.ABP.Framework.SqlSugarCore.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

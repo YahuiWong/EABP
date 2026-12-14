@@ -1,0 +1,71 @@
+# Dependabot 配置。
+#
+# 为什么之前没有：仓库一直靠人工升级依赖，结果是 SixLabors.ImageSharp 攒下
+# 6 条 advisory 没处理（见 README「当前已知状态」）。自动开 PR 不保证会被合并，
+# 但至少让「有可用的新版本」这件事变成看得见的，而不是靠有人想起来去查。
+
+version: 2
+
+updates:
+  # ---------------------------------------------------------------------
+  # 后端 NuGet 依赖
+  # ---------------------------------------------------------------------
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    labels:
+      - "dependencies"
+    groups:
+      # 把零散的小版本更新聚成一个 PR，避免每个依赖各开一 PR 把评审淹没。
+      # 主版本升级仍然单独开 PR —— 那才是真正需要人看的。
+      nuget-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # ---------------------------------------------------------------------
+  # 前端 npm 依赖（pnpm）
+  # ---------------------------------------------------------------------
+  - package-ecosystem: "npm"
+    directory: "/vue3-element-admin-ts"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    labels:
+      - "dependencies"
+    groups:
+      npm-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # ---------------------------------------------------------------------
+  # 为什么没有 docker 生态
+  # ---------------------------------------------------------------------
+  # 仓库有 11 个 Dockerfile，分散在 11 个不同目录。Dependabot 的 docker
+  # 生态要求**每个含 Dockerfile 的目录单独一条**配置，只写其中一条会造成
+  # 「已经覆盖了基础镜像」的错觉，比不配更糟。
+  #
+  # 另外这些 Dockerfile 的基础镜像统一钉在 `mcr.microsoft.com/dotnet/*:10.0`
+  # 这个次版本粒度上（而非完整补丁号），Dependabot 对这种写法的支持有限；
+  # 其中一个（admin/E.ABP.Modules.Admin.Web）还用了 `${RUNTIME_IMAGE}` 构建参数。
+  #
+  # 结论：这一项**如实留空**，不写半覆盖的配置。需要时再按目录逐条补。

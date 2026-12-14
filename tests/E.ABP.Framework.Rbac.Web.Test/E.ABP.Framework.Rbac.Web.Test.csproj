@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\common.props" />
+    
+    <ItemGroup>
+        <None Remove="appsettings.json" />
+        <None Remove="appsettings.admin-host.json" />
+        <None Remove="appsettings.gateway-host.json" />
+    </ItemGroup>
+    <ItemGroup>
+        <Content Include="appsettings.json">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <Content Include="appsettings.admin-host.json">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <Content Include="appsettings.gateway-host.json">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="Volo.Abp.Autofac" Version="$(AbpVersion)" />
+
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
+        <PackageReference Include="NSubstitute" Version="5.3.0" />
+        <PackageReference Include="NSubstitute.Analyzers.CSharp" Version="1.0.17">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+        <PackageReference Include="Shouldly" Version="4.3.0" />
+        <PackageReference Include="Volo.Abp.TestBase" Version="$(AbpVersion)" />
+        <PackageReference Include="xunit" Version="2.9.3" />
+        <PackageReference Include="xunit.extensibility.execution" Version="2.9.3" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\module\admin\E.ABP.Modules.Admin.Web\E.ABP.Modules.Admin.Web.csproj" />
+        <ProjectReference Include="..\..\module\admin-management\E.ABP.Modules.AdminManagement.SqlSugarCore\E.ABP.Modules.AdminManagement.SqlSugarCore.csproj" />
+        <ProjectReference Include="..\..\module\account-management\E.ABP.Modules.AccountManagement.Application\E.ABP.Modules.AccountManagement.Application.csproj" />
+        <ProjectReference Include="..\..\module\gateway\E.ABP.Modules.Gateway.Web\E.ABP.Modules.Gateway.Web.csproj" />
+        <ProjectReference Include="..\..\module\identity-management\E.ABP.Modules.IdentityManagement.Application\E.ABP.Modules.IdentityManagement.Application.csproj" />
+        <ProjectReference Include="..\..\module\identity-management\E.ABP.Modules.IdentityManagement.SqlSugarCore\E.ABP.Modules.IdentityManagement.SqlSugarCore.csproj" />
+        <ProjectReference Include="..\..\module\setting-management\E.ABP.Modules.SettingManagement.Application\E.ABP.Modules.SettingManagement.Application.csproj" />
+        <ProjectReference Include="..\..\module\setting-management\E.ABP.Modules.SettingManagement.SqlSugarCore\E.ABP.Modules.SettingManagement.SqlSugarCore.csproj" />
+    </ItemGroup>
+
+</Project>

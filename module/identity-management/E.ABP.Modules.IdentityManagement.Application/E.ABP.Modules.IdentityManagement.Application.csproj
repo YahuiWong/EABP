@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+      <RootNamespace>E.ABP.Framework.Application</RootNamespace>
+    </PropertyGroup>
+    <Import Project="..\..\..\common.props" />
+    <ItemGroup>
+        <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Remove="Events\**" />
+        <EmbeddedResource Remove="Events\**" />
+        <None Remove="Events\**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Ddd.Application\E.ABP.Framework.Ddd.Application.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Email\E.ABP.Framework.Email.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.WebSocket\E.ABP.Framework.WebSocket.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.IdentityManagement.Application.Contracts\E.ABP.Modules.IdentityManagement.Application.Contracts.csproj" />
+        <ProjectReference Include="..\..\audit-logging\E.ABP.Modules.AuditLogging.Application.Contracts\E.ABP.Modules.AuditLogging.Application.Contracts.csproj" />
+        <ProjectReference Include="..\..\setting-management\E.ABP.Modules.SettingManagement.Application.Contracts\E.ABP.Modules.SettingManagement.Application.Contracts.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.IdentityManagement.Domain\E.ABP.Modules.IdentityManagement.Domain.csproj" />
+    </ItemGroup>
+
+
+</Project>

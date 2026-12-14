@@ -1,0 +1,514 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: eabp-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-eabp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eabp}
+      POSTGRES_DB: postgres
+    ports:
+      - "55432:5432"
+    volumes:
+      - eabp-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-eabp} -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    logging: &json_logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: eabp-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: eabp
+      RABBITMQ_DEFAULT_PASS: eabp
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - eabp-rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    logging: *json_logging
+
+  openldap:
+    image: osixia/openldap:1.5.0
+    container_name: eabp-openldap
+    environment:
+      LDAP_ORGANISATION: EABP
+      LDAP_DOMAIN: eabp.local
+      LDAP_ADMIN_PASSWORD: ${LDAP_ADMIN_PASSWORD:-admin}
+      LDAP_TLS: "false"
+      LDAP_REMOVE_CONFIG_AFTER_SETUP: "false"
+    ports:
+      - "3389:389"
+    volumes:
+      - ./.docker-runtime/openldap/data:/var/lib/ldap
+      - ./.docker-runtime/openldap/config:/etc/ldap/slapd.d
+      - ./tools/compose/openldap/bootstrap:/container/service/slapd/assets/config/bootstrap/ldif/custom
+    healthcheck:
+      test: ["CMD-SHELL", "ldapwhoami -x -H ldap://127.0.0.1:389 -D 'cn=admin,dc=eabp,dc=local' -w admin >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *json_logging
+
+  admin-db-migrator:
+    image: eabp/admin-db-migrator:local
+    container_name: eabp-admin-db-migrator
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: module/admin/E.ABP.Modules.Admin.DbMigrator.Host/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      App__SelfUrl: http://*:19003
+      DbConnOptions__ServiceName: admin
+      DbConnOptions__Url: Host=postgres;Port=5432;Database=eabp_admin_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      DbConnOptions__DbType: PostgreSQL
+      TenantRuntimeConfigStore__ConnectionString: Host=postgres;Port=5432;Database=eabp_admin_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      TenantRuntimeConfigStore__DbType: PostgreSQL
+      Redis__IsEnabled: "false"
+      RabbitMQ__Connections__Default__HostName: rabbitmq
+      RabbitMQ__Connections__Default__Port: 5672
+      RabbitMQ__Connections__Default__UserName: eabp
+      RabbitMQ__Connections__Default__Password: eabp
+      RbacOptions__EnableRegister: "true"
+      DbConnOptions__EnabledCodeFirst: "true"
+      DbConnOptions__EnabledDbSeed: "true"
+      DbMigrator__EnableDataSeed: "true"
+    volumes:
+      - ./.docker-runtime/logs/admin-db-migrator:/app/logs
+      - ./.docker-runtime/dpkeys/admin-db-migrator:/root/.aspnet/DataProtection-Keys
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/19003' >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *json_logging
+
+  cms-db-migrator:
+    image: eabp/cms-db-migrator:local
+    container_name: eabp-cms-db-migrator
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: module/cms/E.ABP.Modules.Cms.DbMigrator.Host/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      App__SelfUrl: http://*:19004
+      DbConnOptions__ServiceName: cms
+      DbConnOptions__Url: Host=postgres;Port=5432;Database=eabp_cms_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      DbConnOptions__DbType: PostgreSQL
+      TenantRuntimeConfigStore__ConnectionString: Host=postgres;Port=5432;Database=eabp_admin_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      TenantRuntimeConfigStore__DbType: PostgreSQL
+      Redis__IsEnabled: "false"
+      RabbitMQ__Connections__Default__HostName: rabbitmq
+      RabbitMQ__Connections__Default__Port: 5672
+      RabbitMQ__Connections__Default__UserName: eabp
+      RabbitMQ__Connections__Default__Password: eabp
+    volumes:
+      - ./.docker-runtime/logs/cms-db-migrator:/app/logs
+      - ./.docker-runtime/dpkeys/cms-db-migrator:/root/.aspnet/DataProtection-Keys
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/19004' >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *json_logging
+
+  admin-web:
+    image: eabp/admin-web:local
+    container_name: eabp-admin-web
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      admin-db-migrator:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: module/admin/E.ABP.Modules.Admin.Web/Dockerfile
+      args:
+        RUNTIME_IMAGE: mcr.microsoft.com/dotnet/sdk:10.0
+    ports:
+      - "19001:19001"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      App__SelfUrl: http://*:19001
+      App__CorsOrigins: http://localhost:8082;http://127.0.0.1:8082;http://localhost:19000;http://127.0.0.1:19000
+      DbConnOptions__ServiceName: admin
+      DbConnOptions__Url: Host=postgres;Port=5432;Database=eabp_admin_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      DbConnOptions__DbType: PostgreSQL
+      TenantRuntimeConfigStore__ConnectionString: Host=postgres;Port=5432;Database=eabp_admin_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      TenantRuntimeConfigStore__DbType: PostgreSQL
+      Redis__IsEnabled: "false"
+      RabbitMQ__Connections__Default__HostName: rabbitmq
+      RabbitMQ__Connections__Default__Port: 5672
+      RabbitMQ__Connections__Default__UserName: eabp
+      RabbitMQ__Connections__Default__Password: eabp
+      Grpc__Services__CmsRealtime: http://cms-web:19002
+      RbacOptions__EnableCaptcha: false
+      BackgroundWorkers__DisableInDevelopment: "false"
+      WebSocket__PublicWsUrl: ""
+    volumes:
+      - ./.docker-runtime/logs/admin-web:/app/logs
+      - ./.docker-runtime/dpkeys/admin-web:/root/.aspnet/DataProtection-Keys
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/19001' >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *json_logging
+
+  cms-web:
+    image: eabp/cms-web:local
+    container_name: eabp-cms-web
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      cms-db-migrator:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: module/cms/E.ABP.Modules.Cms.Web/Dockerfile
+    ports:
+      - "19002:19002"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      App__SelfUrl: http://*:19002
+      App__CorsOrigins: http://localhost:8082;http://127.0.0.1:8082;http://localhost:19000;http://127.0.0.1:19000
+      DbConnOptions__ServiceName: cms
+      DbConnOptions__Url: Host=postgres;Port=5432;Database=eabp_cms_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      DbConnOptions__DbType: PostgreSQL
+      TenantRuntimeConfigStore__ConnectionString: Host=postgres;Port=5432;Database=eabp_admin_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      TenantRuntimeConfigStore__DbType: PostgreSQL
+      RabbitMQ__Connections__Default__HostName: rabbitmq
+      RabbitMQ__Connections__Default__Port: 5672
+      RabbitMQ__Connections__Default__UserName: eabp
+      RabbitMQ__Connections__Default__Password: eabp
+    volumes:
+      - ./.docker-runtime/logs/cms-web:/app/logs
+      - ./.docker-runtime/dpkeys/cms-web:/root/.aspnet/DataProtection-Keys
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/19002' >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *json_logging
+
+  cms-site-web:
+    image: eabp/cms-site-web:local
+    container_name: eabp-cms-site-web
+    depends_on:
+      postgres:
+        condition: service_healthy
+      cms-db-migrator:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: module/cms-site/E.ABP.Modules.Cms.Site.Web/Dockerfile
+    ports:
+      - "19005:19005"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      App__SelfUrl: http://*:19005
+      DbConnOptions__ServiceName: cms
+      DbConnOptions__Url: Host=postgres;Port=5432;Database=eabp_cms_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      DbConnOptions__DbType: PostgreSQL
+      TenantRuntimeConfigStore__ConnectionString: Host=postgres;Port=5432;Database=eabp_admin_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      TenantRuntimeConfigStore__DbType: PostgreSQL
+    volumes:
+      - ./.docker-runtime/logs/cms-site-web:/app/logs
+      - ./.docker-runtime/dpkeys/cms-site-web:/root/.aspnet/DataProtection-Keys
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/19005' >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *json_logging
+
+  chat-db-migrator:
+    image: eabp/chat-db-migrator:local
+    container_name: eabp-chat-db-migrator
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: module/chat-management/E.ABP.Modules.ChatManagement.DbMigrator.Host/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      App__SelfUrl: http://*:19006
+      DbConnOptions__ServiceName: chat
+      DbConnOptions__Url: Host=postgres;Port=5432;Database=eabp_chat_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      DbConnOptions__DbType: PostgreSQL
+      TenantRuntimeConfigStore__ConnectionString: Host=postgres;Port=5432;Database=eabp_admin_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      TenantRuntimeConfigStore__DbType: PostgreSQL
+      Redis__IsEnabled: "false"
+      RabbitMQ__Connections__Default__HostName: rabbitmq
+      RabbitMQ__Connections__Default__Port: 5672
+      RabbitMQ__Connections__Default__UserName: eabp
+      RabbitMQ__Connections__Default__Password: eabp
+    volumes:
+      - ./.docker-runtime/logs/chat-db-migrator:/app/logs
+      - ./.docker-runtime/dpkeys/chat-db-migrator:/root/.aspnet/DataProtection-Keys
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/19006' >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *json_logging
+
+  chat-web:
+    image: eabp/chat-web:local
+    container_name: eabp-chat-web
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      chat-db-migrator:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: module/chat-management/E.ABP.Modules.ChatManagement.Web/Dockerfile
+    ports:
+      - "19007:19007"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      App__SelfUrl: http://*:19007
+      App__CorsOrigins: http://localhost:8082;http://127.0.0.1:8082;http://localhost:19000;http://127.0.0.1:19000
+      DbConnOptions__ServiceName: chat
+      DbConnOptions__Url: Host=postgres;Port=5432;Database=eabp_chat_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      DbConnOptions__DbType: PostgreSQL
+      TenantRuntimeConfigStore__ConnectionString: Host=postgres;Port=5432;Database=eabp_admin_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      TenantRuntimeConfigStore__DbType: PostgreSQL
+      Redis__IsEnabled: "false"
+      RabbitMQ__Connections__Default__HostName: rabbitmq
+      RabbitMQ__Connections__Default__Port: 5672
+      RabbitMQ__Connections__Default__UserName: eabp
+      RabbitMQ__Connections__Default__Password: eabp
+      WebSocket__PublicWsUrl: ""
+    volumes:
+      - ./.docker-runtime/logs/chat-web:/app/logs
+      - ./.docker-runtime/dpkeys/chat-web:/root/.aspnet/DataProtection-Keys
+    healthcheck:
+      # 与 admin-web / cms-web / gateway-web 等宿主保持一致：探测端口是否在监听。
+      # 早先这里是 `dotnet <dll> --version`，那只验证 dll 能被加载，
+      # 服务根本没起来也会被判为健康 —— 属于假阳性门禁。
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/19007' >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *json_logging
+
+  gateway-web:
+    image: eabp/gateway-web:local
+    container_name: eabp-gateway-web
+    depends_on:
+      admin-web:
+        condition: service_healthy
+      cms-web:
+        condition: service_healthy
+      cms-site-web:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: module/gateway/E.ABP.Modules.Gateway.Web/Dockerfile
+    ports:
+      - "19000:19000"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      App__SelfUrl: http://*:19000
+      App__CorsOrigins: http://localhost:8082;http://127.0.0.1:8082;http://localhost:3000;http://127.0.0.1:3000
+      ReverseProxy__Clusters__admin_cluster__Destinations__admin_destination__Address: http://admin-web:19001
+      ReverseProxy__Clusters__cms_cluster__Destinations__cms_destination__Address: http://cms-web:19002
+      ReverseProxy__Clusters__cms_site_cluster__Destinations__cms_site_destination__Address: http://cms-site-web:19005
+      ReverseProxy__Clusters__chat_cluster__Destinations__chat_destination__Address: http://chat-web:19007
+    volumes:
+      - ./.docker-runtime/logs/gateway-web:/app/logs
+      - ./.docker-runtime/dpkeys/gateway-web:/root/.aspnet/DataProtection-Keys
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/19000' >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *json_logging
+
+  vue3-admin:
+    image: eabp/vue3-admin:local
+    container_name: eabp-vue3-admin
+    depends_on:
+      gateway-web:
+        condition: service_healthy
+    build:
+      context: vue3-element-admin-ts
+      dockerfile: Dockerfile
+    ports:
+      - "8082:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *json_logging
+
+  loki:
+    image: grafana/loki:3.4.1
+    container_name: eabp-loki
+    command: ["-config.file=/etc/loki/config.yml"]
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./docker/observability/loki-config.yml:/etc/loki/config.yml:ro
+      - ./.docker-runtime/loki:/loki
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3100/ready || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *json_logging
+
+  promtail:
+    image: grafana/promtail:3.4.1
+    container_name: eabp-promtail
+    depends_on:
+      loki:
+        condition: service_healthy
+    command: ["-config.file=/etc/promtail/config.yml"]
+    volumes:
+      - ./docker/observability/promtail-config.yml:/etc/promtail/config.yml:ro
+      - ./.docker-runtime:/workspace/.docker-runtime:ro
+    restart: unless-stopped
+    logging: *json_logging
+
+  grafana:
+    image: grafana/grafana:11.6.0
+    container_name: eabp-grafana
+    depends_on:
+      loki:
+        condition: service_healthy
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GF_SECURITY_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: false
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./docker/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./.docker-runtime/grafana:/var/lib/grafana
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *json_logging
+
+  chat-test-db:
+    image: postgres:16
+    container_name: eabp-chat-test-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-eabp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eabp}
+      POSTGRES_DB: eabp_chat_default
+    ports:
+      - "55433:5432"
+    volumes:
+      - eabp-chat-test-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-eabp} -d eabp_chat_default"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    logging: *json_logging
+
+  dev-init:
+    image: eabp/dev-init:local
+    container_name: eabp-dev-init
+    depends_on:
+      admin-db-migrator:
+        condition: service_healthy
+      cms-db-migrator:
+        condition: service_healthy
+      gateway-web:
+        condition: service_healthy
+      cms-web:
+        condition: service_healthy
+      cms-site-web:
+        condition: service_healthy
+    build:
+      context: tools/compose/dev-init
+      dockerfile: Dockerfile
+    environment:
+      API_BASE_URL: http://gateway-web:19000
+      PLAYWRIGHT_LOGIN_EMAIL: admin@example.com
+      PLAYWRIGHT_LOGIN_PASSWORD: ${PLAYWRIGHT_LOGIN_PASSWORD:-123456}
+    profiles:
+      - init
+    volumes:
+      - ./.docker-runtime/logs/dev-init:/workspace/logs
+    logging: *json_logging
+
+  chat-test-runner:
+    image: eabp/chat-test-runner:local
+    container_name: eabp-chat-test-runner
+    depends_on:
+      chat-web:
+        condition: service_healthy
+      chat-test-db:
+        condition: service_healthy
+    build:
+      context: tests/E.ABP.Modules.ChatManagement.Web.Test
+      dockerfile: Dockerfile
+    environment:
+      API_BASE_URL: http://chat-web:19007
+      ASPNETCORE_ENVIRONMENT: Test
+      DbConnOptions__Url: Host=chat-test-db;Port=5432;Database=eabp_chat_default;Username=${POSTGRES_USER:-eabp};Password=${POSTGRES_PASSWORD:-eabp}
+      DbConnOptions__DbType: PostgreSQL
+      DbConnOptions__EnabledCodeFirst: "true"
+      DbConnOptions__EnabledDbSeed: "false"
+    profiles:
+      - chat-test
+    logging: *json_logging
+
+volumes:
+  eabp-postgres-data:
+  eabp-rabbitmq-data:
+  eabp-chat-test-db-data:

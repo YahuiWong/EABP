@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\common.props" />
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
+        <PackageReference Include="NetArchTest.Rules" Version="1.3.2" />
+        <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+        <PackageReference Include="Shouldly" Version="4.3.0" />
+        <PackageReference Include="xunit" Version="2.9.3" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Using Include="Xunit" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\module\admin-management\E.ABP.Modules.AdminManagement.Application\E.ABP.Modules.AdminManagement.Application.csproj" />
+        <ProjectReference Include="..\..\module\identity-management\E.ABP.Modules.IdentityManagement.Application.Contracts\E.ABP.Modules.IdentityManagement.Application.Contracts.csproj" />
+        <ProjectReference Include="..\..\module\identity-management\E.ABP.Modules.IdentityManagement.Application\E.ABP.Modules.IdentityManagement.Application.csproj" />
+        <ProjectReference Include="..\..\module\identity-management\E.ABP.Modules.IdentityManagement.Domain\E.ABP.Modules.IdentityManagement.Domain.csproj" />
+        <ProjectReference Include="..\..\module\identity-management\E.ABP.Modules.IdentityManagement.Domain.Shared\E.ABP.Modules.IdentityManagement.Domain.Shared.csproj" />
+    </ItemGroup>
+</Project>

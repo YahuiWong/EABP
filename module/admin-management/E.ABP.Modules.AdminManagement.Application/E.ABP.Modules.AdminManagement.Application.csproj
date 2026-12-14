@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\E.ABP.Modules.AdminManagement.Application.Contracts\E.ABP.Modules.AdminManagement.Application.Contracts.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Ddd.Application\E.ABP.Framework.Ddd.Application.csproj" />
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Mapster\E.ABP.Framework.Mapster.csproj" />
+        <ProjectReference Include="..\..\identity-management\E.ABP.Modules.IdentityManagement.Domain\E.ABP.Modules.IdentityManagement.Domain.csproj" />
+    </ItemGroup>
+</Project>

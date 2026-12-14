@@ -1,0 +1,65 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+  
+.user
+*.user
+*.db
+*.db-shm
+*.db-wal
+# 全局忽略 .txt（多为日志与运行产物），但 LICENSES/ 下的许可证正文必须入库 ——
+# README 与 THIRD-PARTY-NOTICES 都链接到它们，被忽略就会变成死链。
+*.txt
+!LICENSES/*.txt
+
+# Local research/reference and runtime outputs (keep out of git history)
+/_references/
+/abp.io.ref.md
+/logs/
+# 运行时日志目录（Serilog 文件 sink 等），任意层级。
+**/logs/
+# 但前端源码里有一个合法的 logs 目录：监控页的「登录日志」视图。
+# 它曾被上面那条通配规则吞掉，导致 src/router/index.ts 动态 import 的组件
+# 从未进入版本库 —— 全新克隆无法构建前端。这里显式放行。
+!vue3-element-admin-ts/src/views/monitor/logs/
+
+# Docker compose runtime artifacts
+/.docker-runtime/
+!/.docker-runtime/.gitignore
+
+# Local generated artifacts
+/.artifacts/
+/.tmp/
+
+# IDE and test runner artifacts
+/.idea/
+/test-results/
+*.DotSettings.user
+
+# Six Labors ImageSharp license. 3.2.0+ enforces a build-time license check
+# that fails Release builds when absent. The repo is pinned to 3.1.12 (no
+# check), but keep the rule so a future upgrade does not accidentally commit
+# a personal credential.
+sixlabors.lic
+
+# PARA knowledge workspace — personal notes, kept outside this repository.
+# Work logs must never enter the public repo.
+#
+# 用 **/.para/ 而不是 /.para/：后者只匹配仓库根，管不到子目录。
+# vue3-element-admin-ts/.para/ 当初就是这么漏进去的 —— 规则写了，但对那个
+# 路径根本不生效，3 个任务笔记一直跟着仓库走。
+**/.para/
+
+# AI skills — kept in the external Obsidian vault (3-Resources/skills/),
+# not in this repository. Same reason as PARA: they are personal working
+# notes about how *I* build this project, not part of the project itself.
+/.skills/
+
+# Local environment overrides. `.env.example` stays tracked as the template.
+/.env
+
+# Editor swap files
+*.swp
+*.swo

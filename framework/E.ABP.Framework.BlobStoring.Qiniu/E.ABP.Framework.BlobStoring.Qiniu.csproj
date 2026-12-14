@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\common.props" />
+
+    <ItemGroup>
+        <PackageReference Include="Volo.Abp.Core" Version="$(AbpVersion)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\E.ABP.Framework.BlobStoring.Abstractions\E.ABP.Framework.BlobStoring.Abstractions.csproj" />
+    </ItemGroup>
+</Project>

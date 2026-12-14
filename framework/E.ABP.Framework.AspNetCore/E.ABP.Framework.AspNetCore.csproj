@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\common.props" />
+
+    <ItemGroup>
+        <Compile Remove="Cors\**" />
+        <EmbeddedResource Remove="Cors\**" />
+        <None Remove="Cors\**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+        <PackageReference Include="Volo.Abp.Json" Version="$(AbpVersion)" />
+        <PackageReference Include="Volo.Abp.Swashbuckle" Version="$(AbpVersion)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\E.ABP.Framework.Core\E.ABP.Framework.Core.csproj" />
+    </ItemGroup>
+
+</Project>

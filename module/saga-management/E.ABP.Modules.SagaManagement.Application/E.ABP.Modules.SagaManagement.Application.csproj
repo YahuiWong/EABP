@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\..\..\common.props" />
+
+    <ItemGroup>
+        <PackageReference Include="Dapr.Client" Version="1.17.3" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\framework\E.ABP.Framework.Ddd.Application\E.ABP.Framework.Ddd.Application.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.SagaManagement.Application.Contracts\E.ABP.Modules.SagaManagement.Application.Contracts.csproj" />
+        <ProjectReference Include="..\E.ABP.Modules.SagaManagement.Domain\E.ABP.Modules.SagaManagement.Domain.csproj" />
+    </ItemGroup>
+</Project>
